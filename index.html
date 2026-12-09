@@ -430,6 +430,13 @@ function addM(iso,i){const[y,m,d]=iso.split('-').map(Number);const t=new Date(y,
 const dividir=(total,n)=>{const c=Math.round((+total||0)*100),b=Math.round(c/n);return Array.from({length:n},(_,i)=>(i<n-1?b:c-b*(n-1))/100)};
 function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
 const r2=x=>Math.round(x*100)/100;
+/* File -> "data:<mime>;base64,..." (usado no envio do contrato assinado) */
+const lerDataUrl=f=>new Promise((ok,erro)=>{
+  const r=new FileReader();
+  r.onload=()=>ok(r.result);
+  r.onerror=()=>erro(new Error('Não foi possível ler o arquivo escolhido.'));
+  r.readAsDataURL(f);
+});
 /* moeda: campo texto com prefixo R$ */
 const getMoney=el=>{const t=String(el.value).replace(/[^\d,]/g,'').replace(',','.');return t===''?null:(parseFloat(t)||0)};
 const setMoney=(el,x)=>{el.value=x==null||x===''||isNaN(+x)?'':brl(+x)};
