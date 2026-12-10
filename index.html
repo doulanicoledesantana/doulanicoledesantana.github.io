@@ -6,7 +6,7 @@
 <title>GuardaLua – Clientes</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff9f2;--ink:#2F2A26;--mut:#7A6E63;--line:#E8DCCB;--acc:#24427A;--card:#fffdf9;--g:#2E9E4F;--gbg:#E6F4E3;--r:#D23B3B;--rbg:#FBE5E0;--y:#E0A100;--ybg:#FFF3C4;--warn:#C77700;--gr:#6E665E;--grbg:#EFEBE6;--logo:#eee1d3}
+:root{--bg:#fff9f2;--ink:#2F2A26;--mut:#7A6E63;--line:#E8DCCB;--acc:#24427A;--card:#fffdf9;--g:#2E9E4F;--gbg:#E6F4E3;--r:#D23B3B;--rbg:#FBE5E0;--y:#E0A100;--ybg:#FFF3C4;--warn:#C77700;--gr:#6E665E;--grbg:#EFEBE6;--logo:#eee1d3;--gold:#b9975b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Nunito Sans',system-ui,sans-serif}
 h3{font-family:Fraunces,Georgia,serif;margin:0}
@@ -83,16 +83,40 @@ tr.green td:first-child{border-left:6px solid var(--g)}tr.red td:first-child{bor
 dialog{border:0;border-radius:14px;padding:0;width:min(640px,94vw);background:var(--card);color:var(--ink);box-shadow:0 10px 40px #0005}
 #dlgF{width:min(1150px,96vw)}#dlgF .fh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px}#dlgF .tw{margin:0 20px}#dlgF .ft{padding:14px 20px 18px}
 /* previsão de recebimentos (aba Financeiro, abaixo da tabela) */
-#prevF,#histF{margin-top:28px}#prevF .sec,#histF .sec{margin-top:0}
-#histF .sum span{display:block}
+#prevF{margin-top:28px}#prevF .sec{margin-top:0}
 button.col{font:inherit;color:inherit;background:none;border:0;padding:0}.pchart button.col{cursor:pointer}
 #dlgF .vm{background:var(--bg);white-space:nowrap}#dlgF td.vm b{font-size:15px}
-#prevF .sum span{display:block}#prevF .sum .atr{border-color:var(--warn);background:var(--ybg)}#prevF .sum .atr b{color:var(--warn)}
+#prevF .sum span{display:block}
+/* cores da identidade: navy = recebido, dourado = a receber (colunas, totalizadores e legenda) */
+#prevF .sum .c-rec{border-left:4px solid var(--acc)}#prevF .sum .c-rec b{color:var(--acc)}
+#prevF .sum .c-pend{border-left:4px solid var(--gold)}#prevF .sum .c-pend b{color:var(--gold)}
+.pleg{display:flex;gap:16px;margin:-6px 0 8px;font-size:13px;color:var(--mut)}.pleg span{display:flex;align-items:center;gap:6px}
+.pleg span:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--acc)}.pleg .ar:before{background:var(--gold)}
+#prevF .sum .atr{border-color:var(--warn);background:var(--ybg)}#prevF .sum .atr b{color:var(--warn)}
 #prevF table{min-width:600px}#prevF tr.tt td{background:var(--bg);font-weight:700}
+/* dashboard "Pacotes escolhidos" (aba Financeiro) */
+#pacF{margin-top:28px}
+#pacF .phd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:10px}#pacF .phd .sec{margin:0}
+#pacF .phd label{display:flex;align-items:center;gap:8px;font-weight:700}#pacF .phd select{width:auto}
+#pacF .sum span{display:block}
+#pacF .psec{margin:22px 0 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--acc);border-bottom:1px solid var(--line);padding-bottom:4px}
+.pacbars{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px}
+.pbr{display:grid;grid-template-columns:minmax(150px,280px) 1fr 110px;gap:12px;align-items:center;font:inherit;color:var(--ink);background:none;border:0;border-radius:8px;padding:6px 8px;cursor:pointer;text-align:left}
+.pbr:hover{background:var(--bg)}.pbr:hover .pt span{opacity:.85}
+.pbr .pn{font-weight:700;font-size:13px;overflow-wrap:anywhere}
+.pbr .pt{height:14px;display:block}.pbr .pt span{display:block;height:100%;border-radius:0 4px 4px 0}
+.pbr .pq{text-align:right;font-size:13px;color:var(--mut);white-space:nowrap}.pbr .pq b{color:var(--ink);font-size:15px}
+#pacLeg{flex-wrap:wrap;gap:6px 16px;margin:0 0 8px}#pacLeg span:before{background:var(--c)}
+.pacchart .bar{border-radius:0;margin-top:2px}.pacchart .vl+.bar{border-radius:4px 4px 0 0}.pacchart .bar.nil{background:var(--line)}
+.pacchart .col:hover .bar,.pacchart .col:focus-visible .bar{opacity:.85}
+#pacF table{min-width:1250px}#pacF tr.tt td{background:var(--bg);font-weight:700}#pacF td{font-size:14px}
+#pacF .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+#pacF .atrv{color:var(--warn)}
 .pchart{display:flex;align-items:stretch;gap:2px;height:240px;padding:14px 14px 0;margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto;overflow-y:hidden}
 .pchart .col{position:relative;flex:1 0 56px;max-width:110px;display:flex;flex-direction:column;align-items:center;outline:none;cursor:default}
 .pchart .bw{flex:1;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:0}
-.pchart .bar{width:60%;max-width:48px;background:var(--acc);border-radius:4px 4px 0 0;transition:opacity .15s}
+.pchart .bar{width:60%;max-width:48px;background:var(--acc);border-radius:4px 4px 0 0;transition:opacity .15s;flex:none;margin:0}
+.pchart .bar.ar{background:var(--gold)}.pchart .bar.ar+.bar.rc{border-radius:0}
 .pchart .vl{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:4px;white-space:nowrap}
 .pchart .ml{width:100%;text-align:center;font-size:12px;color:var(--mut);padding:6px 0 8px;border-top:1px solid var(--line);white-space:nowrap}
 /* dica do mês: fica dentro do gráfico (que tem rolagem horizontal e corta o que sai dele) */
@@ -232,6 +256,8 @@ input:disabled,select:disabled{opacity:.5;cursor:not-allowed}
   /* janelas em tela cheia */
   #prevF .sum b{font-size:1.05rem;white-space:nowrap}#prevF .sum>*{flex-basis:130px}#prevF td.nil{display:none}
   .pchart{height:200px;padding:10px 6px 0}.pchart .col{flex-basis:48px}.pchart .vl{font-size:11px}
+  .pbr{grid-template-columns:1fr auto;gap:4px 10px}.pbr .pt{grid-column:1/-1;grid-row:2}
+  #pacF .sum b{font-size:1.05rem}#pacF .sum>*{flex-basis:130px}
   dialog,#dlgF{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
   dialog form{grid-template-columns:1fr;padding:16px 14px 90px;gap:10px}
   dialog .fpan{grid-template-columns:1fr;gap:10px}
@@ -355,15 +381,24 @@ dialog label.req select{border:2px solid var(--warn);background:var(--ybg)}
   <div class="tw"><table><thead><tr>
     <th>Cliente</th><th>Contrato fechado em</th><th>Pacote</th><th>Pagamento</th><th>Valor</th><th>Parcelas</th><th>Recebido</th><th>Situação</th><th></th>
   </tr></thead><tbody id="tb"></tbody></table></div>
-  <div id="histF" hidden>
-    <h3 class="sec">Recebimentos por mês</h3>
-    <div class="sum" id="hSum"></div>
-    <div class="pchart" id="hChart" aria-label="Recebido por mês"></div>
+  <div id="pacF" hidden>
+    <div class="phd"><h3 class="sec">Pacotes escolhidos</h3>
+      <label class="mut">Período <select id="pacPer" aria-label="Período dos pacotes"></select></label></div>
+    <div class="sum" id="pacSum"></div>
+    <div class="pacbars" id="pacBars" aria-label="Quantidade e percentual de clientes por pacote"></div>
+    <h4 class="psec">Escolhas por mês (data do contrato)</h4>
+    <div class="pleg" id="pacLeg"></div>
+    <div class="pchart pacchart" id="pacChart" aria-label="Contratos por mês e pacote"></div>
+    <div class="tw" id="pacTw"><table><thead><tr>
+      <th>Pacote</th><th>Clientes</th><th>Receita contratada</th><th>Ticket médio</th><th title="Valor contratado comparado ao preço de tabela do pacote">Vs. tabela</th><th>Pagamento</th>
+      <th>Recebido</th><th>A receber</th><th>Em atraso</th><th>Taxa InfinityPay</th><th>Perfil</th><th>Status</th><th>Liquidados</th>
+    </tr></thead><tbody id="pacTb"></tbody></table></div>
   </div>
   <div id="prevF">
-    <h3 class="sec">Previsão de recebimentos</h3>
+    <h3 class="sec">Recebimentos por mês</h3>
     <div class="sum" id="pSum"></div>
-    <div class="pchart" id="pChart" aria-label="A receber por mês"></div>
+    <div class="pleg" id="pLeg"><span class="rc">Recebido</span><span class="ar">A receber</span></div>
+    <div class="pchart" id="pChart" aria-label="Recebido e a receber por mês"></div>
     <div class="tw"><table><thead><tr id="pHd"></tr></thead><tbody id="pTb"></tbody></table></div>
     <div id="pAtr" hidden><h4 class="psec">Parcelas em atraso</h4>
       <div class="tw"><table><thead><tr><th>Cliente</th><th>Parcelas vencidas</th><th>Valor</th></tr></thead><tbody id="pAtrL"></tbody></table></div></div>
@@ -753,6 +788,8 @@ function finModalDados(k){
     return{tit:'A receber'+(meses.length?' até '+mesNome(meses[meses.length-1]):''),col:'A receber (total)',
       lista:linhas.map(l=>({c:l.c,v:meses.reduce((t,m)=>t+(l.m[m]||vazio).pend,0)})).filter(x=>x.v>0)};
   }
+  if(k.startsWith('pac:')){const nome=k.slice(4),l=pacoteStats(db.clients,pacPer).linhas.find(x=>x.nome===nome);
+    return{tit:'Pacote '+nome+' – '+pacPerTxt(pacPer),col:'Valor contratado',lista:(l?l.clis:[]).map(c=>({c,v:+c.fin.valor||0})).sort(porFech)}}
   if(k==='tot')return{tit:'Total já recebido',col:'Total recebido',lista:historico().porCli.sort(porFech)};
   if(k.startsWith('m:')){const m=k.slice(2);
     return{tit:'Recebido em '+mesNome(m),col:'Recebido no mês',lista:(historico().porMes[m]||[]).sort(porFech)}}
@@ -776,7 +813,7 @@ function renderFin(){
   $('#tb').innerHTML=rows||`<tr><td colspan="9" class="empty">${soAberto&&db.clients.length?'Nenhum cliente com valores em aberto.':'Sem clientes.'}</td></tr>`;
   $('#sumF').innerHTML=`<button type="button" data-a="sumF" data-k="rec"><b>${brl(rec)}</b><span>Já recebido neste mês</span></button><button type="button" data-a="sumF" data-k="pend"><b>${brl(pend)}</b><span>A receber neste mês</span></button>`;
   renderFinModal();
-  renderHist();
+  renderPac();
   renderPrev();
 }
 /* ----- histórico de recebimentos: parcelas pagas agrupadas pelo mês de vencimento (mesma regra de "Já recebido neste mês") ----- */
@@ -795,18 +832,6 @@ function historico(){
   if(ks.length){let [y,m]=ks[0].split('-').map(Number);
     for(let k=ks[0];k<=mk;m++,m>12&&(m=1,y++),k=y+'-'+String(m).padStart(2,'0'))meses.push(k)}
   return{meses,tot,porMes,porCli,total};
-}
-function renderHist(){
-  const {meses,tot,porMes,total}=historico();
-  $('#histF').hidden=!total;
-  if(!total)return;
-  $('#hSum').innerHTML=`<button type="button" data-a="sumF" data-k="tot"><b>${brl(total)}</b><span>Total já recebido</span></button>`
-    +(meses.length?`<div><b>${brl(meses.reduce((t,k)=>t+(tot[k]||0),0)/meses.length)}</b><span>Média por mês (${meses.length} ${meses.length===1?'mês':'meses'})</span></div>`:'');
-  const max=Math.max(...meses.map(k=>tot[k]||0),1);
-  $('#hChart').hidden=!meses.length;
-  $('#hChart').innerHTML=meses.map(k=>{const v=tot[k]||0,n=(porMes[k]||[]).length;return `<button type="button" class="col" data-a="sumF" data-k="m:${k}">
-      <div class="bw"><span class="vl">${v?brlK(v):''}</span><div class="bar" style="height:${Math.max(v/max*82,1.5)}%"></div></div><span class="ml">${mesCurto(k)}</span>
-      <div class="tip"><b>${mesNome(k)}</b>Recebido: ${brl(v)}<br>${n} cliente${n===1?'':'s'}</div></button>`}).join('');
 }
 /* ----- previsão de recebimentos (abaixo da tabela): todos os meses, a partir do atual, com algo a receber ----- */
 const mesNome=k=>MESES[+k.slice(5,7)-1]+'/'+k.slice(0,4);
@@ -835,15 +860,22 @@ function renderPrev(){
   const {meses,linhas,atraso,semData,vazio}=previsao(),cm=(l,k)=>l.m[k]||vazio;
   const tot={};meses.forEach(k=>tot[k]=linhas.reduce((o,l)=>{const x=cm(l,k);return{prev:o.prev+x.prev,rec:o.rec+x.rec,pend:o.pend+x.pend}},{prev:0,rec:0,pend:0}));
   const totPend=meses.reduce((t,k)=>t+tot[k].pend,0),totAtr=atraso.reduce((t,a)=>t+a.tot,0);
-  $('#pSum').innerHTML=`<button type="button" data-a="sumF" data-k="prev"><b>${brl(totPend)}</b><span>A receber ${meses.length?'até '+mesNome(meses[meses.length-1]):''}</span></button>`
+  /* histórico (pago, até o mês atual) + previsão (a receber, do mês atual em diante) num gráfico só: a cor da coluna diz o que é */
+  const H=historico(),hm=H.meses;
+  $('#pSum').innerHTML=(H.total?`<button type="button" class="c-rec" data-a="sumF" data-k="tot"><b>${brl(H.total)}</b><span>Total já recebido</span></button>`:'')
+    +(hm.length?`<div class="c-rec"><b>${brl(hm.reduce((t,k)=>t+(H.tot[k]||0),0)/hm.length)}</b><span>Média recebida por mês (${hm.length} ${hm.length===1?'mês':'meses'})</span></div>`:'')
+    +`<button type="button" class="c-pend" data-a="sumF" data-k="prev"><b>${brl(totPend)}</b><span>A receber ${meses.length?'até '+mesNome(meses[meses.length-1]):''}</span></button>`
     +(atraso.length?`<button type="button" class="atr" data-a="sumF" data-k="atr"><b>${brl(totAtr)}</b><span>Em atraso (${atraso.length} cliente${atraso.length===1?'':'s'})</span></button>`:'')
     +(semData.length?`<div><b>${semData.length}</b><span>Sem data de parcela</span></div>`:'');
-  /* gráfico de colunas: a receber por mês */
-  const max=Math.max(...meses.map(k=>tot[k].pend),1);
-  $('#pChart').hidden=!meses.length;
-  $('#pChart').innerHTML=meses.map(k=>{const t=tot[k];return `<div class="col" tabindex="0">
-      <div class="bw"><span class="vl">${brlK(t.pend)}</span><div class="bar" style="height:${Math.max(t.pend/max*82,1.5)}%"></div></div><span class="ml">${mesCurto(k)}</span>
-      <div class="tip"><b>${mesNome(k)}</b>A receber: ${brl(t.pend)}<br>Previsto: ${brl(t.prev)}<br>Já recebido: ${brl(t.rec)}</div></div>`}).join('');
+  const todos=[...new Set([...hm,...meses])].sort();
+  const val=k=>({r:H.tot[k]||0,p:tot[k]?tot[k].pend:0});
+  const max=Math.max(...todos.map(k=>{const v=val(k);return v.r+v.p}),1);
+  $('#pChart').hidden=$('#pLeg').hidden=!todos.length;
+  $('#pChart').innerHTML=todos.map(k=>{const {r,p}=val(k),n=(H.porMes[k]||[]).length,s=r+p,h=Math.max(s/max*82,1.5);
+    const bars=(p?`<div class="bar ar" style="height:${s?p/s*h:h}%"></div>`:'')+(r||!p?`<div class="bar rc" style="height:${s?r/s*h:h}%"></div>`:'');
+    const tip=`<div class="tip"><b>${mesNome(k)}</b>${r||!p?`Recebido: ${brl(r)}${n?` (${n} cliente${n===1?'':'s'})`:''}`:''}${r&&p?'<br>':''}${p?`A receber: ${brl(p)}`:''}</div>`;
+    const inner=`<div class="bw"><span class="vl">${s?brlK(s):''}</span>${bars}</div><span class="ml">${mesCurto(k)}</span>${tip}`;
+    return r?`<button type="button" class="col" data-a="sumF" data-k="m:${k}">${inner}</button>`:`<div class="col" tabindex="0">${inner}</div>`}).join('');
   const cel=o=>o.prev?`<div>${o.pend?brl(o.pend):'—'}${o.rec?`<div class="mut">recebido ${brl(o.rec)}</div>`:''}</div>`:'<span class="mut">—</span>';
   $('#pHd').innerHTML='<th>Cliente</th>'+meses.map(k=>`<th>${mesCurto(k)}</th>`).join('')+'<th>Total a receber</th>';
   $('#pTb').innerHTML=linhas.length?linhas.map(l=>`<tr class="${stCls(l.c)}"><td data-label="Cliente"><button class="lk" data-a="edit" data-id="${l.c.id}">${esc(l.c.nome)}</button></td>`
@@ -857,6 +889,134 @@ function renderPrev(){
   $('#pSem').hidden=!semData.length;
   $('#pSemL').innerHTML=semData.map(c=>`<li><span><b>${esc(c.nome)}</b> <span class="mut">${brl(recebivel(c.fin)*(1-paidN(c.fin)/c.fin.n))} em aberto</span></span>
     <button class="b o s" data-a="edit" data-id="${c.id}">Informar datas</button></li>`).join('');
+}
+/* ----- dashboard "Pacotes escolhidos": quantidade, %, receita, pagamento, recebimentos e perfil por pacote ----- */
+const SEM_PACOTE='Sem pacote';
+/* cores fixas por pacote (os 5 mais escolhidos em todo o período; o resto é "Outros") – paleta validada para daltonismo */
+const PAC_CORES=['#3a64b0','#e07a3a','#1f9e89','#d4a017','#c9638f'],PAC_OUTROS='#a39a90';
+let pacPer=''; /* '' = todo o período | '12m' | 'AAAA' (pela data do contrato) */
+const pctTxt=x=>(+x||0).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+const pacPerTxt=p=>p===''?'todo o período':p==='12m'?'últimos 12 meses':p;
+/* meses AAAA-MM de a até b, sem buracos */
+function mesesEntre(a,b){
+  const out=[];if(!a||!b||a>b)return out;let [y,m]=a.split('-').map(Number);
+  for(let k=a;k<=b;m++,m>12&&(m=1,y++),k=y+'-'+String(m).padStart(2,'0'))out.push(k);
+  return out;
+}
+/* opções do filtro: todo o período, últimos 12 meses e cada ano com contrato (mais novo primeiro) */
+function pacPeriodos(clients){
+  const anos=[...new Set((clients||[]).map(c=>(c.fin.fech||'').slice(0,4)).filter(Boolean))].sort().reverse();
+  return[{v:'',t:'Todo o período'},{v:'12m',t:'Últimos 12 meses'},...anos.map(a=>({v:a,t:a}))];
+}
+/* tipo de pagamento: InfinityPay, à vista, parcelado ou outro (ex.: Pro Bono) */
+const pagTipo=f=>f.infinity?'inf':AVISTA.includes(f.forma)?'av':APRAZO.includes(f.forma)?'pz':'out';
+/* preço de tabela do pacote para a forma escolhida (à vista ou parcela × máx. de parcelas); 0 = sem preço */
+function precoTabela(c){
+  const p=PACOTES[c.pacote];if(!p)return 0;
+  return APRAZO.includes(c.fin.forma)?(+p[1]||0)*maxParc(c.pacote):(+p[0]||0);
+}
+/* números por pacote no período; linhas do mais escolhido para o menos */
+function pacoteStats(clients,per){
+  const mk=mesKey(),ini12=addM(mk+'-01',-11).slice(0,7);
+  const noPer=c=>{const m=(c.fin.fech||'').slice(0,7);
+    return per===''||per==null?true:!m?false:per==='12m'?m>=ini12&&m<=mk:m.slice(0,4)===per};
+  const cs=(clients||[]).filter(noPer),total=cs.length,g={},porMes={};
+  cs.forEach(c=>{
+    const nome=c.pacote||SEM_PACOTE,f=c.fin,vb=+f.valor||0,t=pagTipo(f);
+    const o=g[nome]||(g[nome]={nome,n:0,receita:0,nVal:0,descS:0,descN:0,av:0,pz:0,inf:0,out:0,parcS:0,parcN:0,rec:0,pend:0,atr:0,taxa:0,alto:0,prim:0,hs:{},st:{g:0,n:0,s:0},liq:0,clis:[]});
+    o.n++;o.clis.push(c);o.receita+=vb;if(vb>0)o.nVal++;o[t]++;
+    const ref=precoTabela(c);if(ref>0&&vb>0){o.descS+=(ref-vb)/ref;o.descN++}
+    if(t==='pz'||t==='inf'){o.parcS+=t==='inf'?(+f.ncli||1):(+f.n||1);o.parcN++}
+    parcelas(c).forEach(p=>{if(!p.valor)return;if(p.paga)o.rec+=p.valor;else if(p.venc&&p.venc<today)o.atr+=p.valor;else o.pend+=p.valor});
+    if(f.infinity)o.taxa+=Math.max(0,vb-recebivel(f));
+    if(c.classif==='Alto Risco')o.alto++;
+    if(c.paridade==='Primigesta')o.prim++;
+    if(c.hospital)o.hs[c.hospital]=(o.hs[c.hospital]||0)+1;
+    o.st[{'0':'g','1':'n','2':'s'}[stCod(c)]]++;
+    if(liquidado(f))o.liq++;
+    const m=(f.fech||'').slice(0,7);if(m){const x=porMes[m]||(porMes[m]={});x[nome]=(x[nome]||0)+1}
+  });
+  const receita=Object.values(g).reduce((t,o)=>t+o.receita,0);
+  const linhas=Object.values(g).map(o=>{
+    const h=Object.entries(o.hs).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'pt-BR'))[0];
+    return Object.assign(o,{pct:total?o.n/total*100:0,pctRec:receita?o.receita/receita*100:0,ticket:o.nVal?o.receita/o.nVal:0,
+      desc:o.descN?o.descS/o.descN*100:null,mediaParc:o.parcN?o.parcS/o.parcN:0,hosp:h?h[0]:'',hospN:h?h[1]:0})})
+    .sort((a,b)=>b.n-a.n||b.receita-a.receita||a.nome.localeCompare(b.nome,'pt-BR'));
+  /* eixo do gráfico: o ano todo, os 12 meses ou do 1º contrato até o mês atual */
+  const ks=Object.keys(porMes).sort();
+  const meses=per==='12m'?mesesEntre(ini12,mk):/^\d{4}$/.test(per||'')?mesesEntre(per+'-01',per+'-12')
+    :ks.length?mesesEntre(ks[0],ks[ks.length-1]>mk?ks[ks.length-1]:mk):[];
+  return{total,receita,linhas,meses,porMes};
+}
+/* cor de cada pacote: pela posição em todo o período (não muda ao trocar o filtro) */
+function pacCores(){
+  const m={};pacoteStats(db.clients,'').linhas.slice(0,PAC_CORES.length).forEach((l,i)=>m[l.nome]=PAC_CORES[i]);
+  return m;
+}
+function renderPac(){
+  const sel=$('#pacPer');
+  if(!pacPer&&typeof localStorage!=='undefined')try{pacPer=localStorage.getItem('pacPer')||''}catch(_){}
+  const ops=pacPeriodos(db.clients);
+  if(!ops.some(o=>o.v===pacPer))pacPer='';
+  sel.innerHTML=ops.map(o=>`<option value="${o.v}"${o.v===pacPer?' selected':''}>${o.t}</option>`).join('');
+  $('#pacF').hidden=!db.clients.length;
+  if(!db.clients.length)return;
+  const S=pacoteStats(db.clients,pacPer),L=S.linhas,cor=pacCores(),cr=n=>cor[n]||PAC_OUTROS;
+  if(!S.total){
+    $('#pacSum').innerHTML='';$('#pacBars').innerHTML=`<div class="empty">Nenhum contrato em ${esc(pacPerTxt(pacPer))}.</div>`;
+    $('#pacChart').hidden=$('#pacLeg').hidden=true;$('#pacTb').innerHTML='';$('#pacTw').hidden=true;return;
+  }
+  $('#pacTw').hidden=false;
+  const top=L[0],topRec=[...L].sort((a,b)=>b.receita-a.receita)[0],soma=k=>L.reduce((t,l)=>t+l[k],0);
+  const nVal=soma('nVal'),liq=soma('liq'),av=soma('av');
+  $('#pacSum').innerHTML=`<div><b>${S.total}</b><span>Contrato${S.total===1?'':'s'} · ${L.length} pacote${L.length===1?'':'s'}</span></div>`
+    +`<div><b>${pctTxt(top.pct)}</b><span>Mais escolhido: ${esc(top.nome)} (${top.n})</span></div>`
+    +(S.receita?`<div><b>${brl(S.receita)}</b><span>Receita contratada</span></div>`
+      +`<div><b>${pctTxt(topRec.pctRec)}</b><span>Maior receita: ${esc(topRec.nome)} (${brl(topRec.receita)})</span></div>`:'')
+    +(nVal?`<div><b>${brl(S.receita/nVal)}</b><span>Ticket médio</span></div>`:'')
+    +`<div><b>${pctTxt(av/S.total*100)}</b><span>Pagos à vista (PIX, dinheiro, débito)</span></div>`
+    +`<div><b>${pctTxt(liq/S.total*100)}</b><span>Liquidados (${liq} de ${S.total})</span></div>`;
+  /* ranking: barras horizontais com quantidade e % (clique abre as clientes do pacote) */
+  const maxN=top.n;
+  $('#pacBars').innerHTML=L.map(l=>`<button type="button" class="pbr" data-a="sumF" data-k="pac:${esc(l.nome)}" title="Ver as clientes do pacote ${esc(l.nome)}">
+      <span class="pn">${esc(l.nome)}</span><span class="pt"><span style="width:${Math.max(l.n/maxN*100,1.5)}%;background:${cr(l.nome)}"></span></span>
+      <span class="pq"><b>${l.n}</b> · ${pctTxt(l.pct)}</span></button>`).join('');
+  /* escolhas por mês (data do contrato): colunas empilhadas; os 5 pacotes de cor própria embaixo, "Outros" em cima */
+  const ser=[...PAC_CORES.map((c,i)=>Object.keys(cor).find(n=>cor[n]===c)).filter(Boolean)],temOutros=L.some(l=>!cor[l.nome]);
+  const contaMes=k=>{const x=S.porMes[k]||{},o={};let out=0;Object.keys(x).forEach(n=>{if(cor[n])o[n]=x[n];else out+=x[n]});return{o,out,tot:Object.values(x).reduce((t,v)=>t+v,0)}};
+  const maxM=Math.max(...S.meses.map(k=>contaMes(k).tot),1);
+  $('#pacChart').hidden=$('#pacLeg').hidden=!S.meses.length;
+  $('#pacLeg').innerHTML=ser.filter(n=>L.some(l=>l.nome===n)).map(n=>`<span style="--c:${cr(n)}">${esc(n)}</span>`).join('')+(temOutros?`<span style="--c:${PAC_OUTROS}">Outros</span>`:'');
+  $('#pacChart').innerHTML=S.meses.map(k=>{const {o,out,tot}=contaMes(k);
+    const segs=[[`Outros`,out,PAC_OUTROS],...ser.slice().reverse().map(n=>[n,o[n]||0,cr(n)])].filter(s=>s[1]>0);
+    const bars=segs.map(s=>`<div class="bar" style="height:${s[1]/maxM*82}%;background:${s[2]}"></div>`).join('')||'<div class="bar nil" style="height:1.5%"></div>';
+    const lista=Object.entries(S.porMes[k]||{}).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`${esc(n)}: ${v}`).join('<br>');
+    return `<div class="col" tabindex="0"><div class="bw"><span class="vl">${tot||''}</span>${bars}</div><span class="ml">${mesCurto(k)}</span>
+      <div class="tip"><b>${mesNome(k)}</b>${tot?`${tot} contrato${tot===1?'':'s'}<br>${lista}`:'Nenhum contrato'}</div></div>`}).join('');
+  /* tabela analítica */
+  const pp=(v,n)=>n?pctTxt(v/n*100):'—';
+  const pag=l=>`<div>${[['av','à vista'],['pz','parcelado'],['inf','InfinityPay'],['out','outro']].filter(x=>l[x[0]]).map(x=>`${pp(l[x[0]],l.n)} ${x[1]}`).join('<br>')}${l.parcN?`<div class="mut">média ${l.mediaParc.toLocaleString('pt-BR',{maximumFractionDigits:1})}x</div>`:''}</div>`;
+  const desc=d=>d==null?'<span class="mut">—</span>':Math.abs(d)<0.05?'preço cheio':d>0?`${pctTxt(d)} abaixo`:`${pctTxt(-d)} acima`;
+  const st=l=>[[l.st.g,'gestante'],[l.st.n,'nasceu'],[l.st.s,'avulso']].filter(x=>x[0]).map(x=>`${x[0]} ${x[1]}`).join('<br>');
+  const linha=(l,tt)=>`<tr${tt?' class="tt"':''}><td data-label="Pacote">${tt?'<b>Total</b>':`<button class="lk" data-a="sumF" data-k="pac:${esc(l.nome)}"><i class="sw" style="background:${cr(l.nome)}"></i>${esc(l.nome)}</button>`}</td>
+    <td data-label="Clientes"><div><b>${l.n}</b><div class="mut">${pctTxt(l.pct)}</div></div></td>
+    <td data-label="Receita contratada"><div>${brl(l.receita)}<div class="mut">${pctTxt(l.pctRec)} da receita</div></div></td>
+    <td data-label="Ticket médio">${l.ticket?brl(l.ticket):'—'}</td>
+    <td data-label="Vs. tabela">${desc(l.desc)}</td>
+    <td data-label="Pagamento">${pag(l)}</td>
+    <td data-label="Recebido">${brl(l.rec)}</td>
+    <td data-label="A receber">${l.pend?brl(l.pend):'—'}</td>
+    <td data-label="Em atraso">${l.atr?`<b class="atrv">${brl(l.atr)}</b>`:'—'}</td>
+    <td data-label="Taxa InfinityPay">${l.taxa?brl(l.taxa):'—'}</td>
+    <td data-label="Perfil"><div>${pp(l.alto,l.n)} alto risco<br>${pp(l.prim,l.n)} primigesta${l.hosp?`<div class="mut">${esc(l.hosp)} (${l.hospN})</div>`:''}</div></td>
+    <td data-label="Status">${st(l)||'—'}</td>
+    <td data-label="Liquidados">${pp(l.liq,l.n)}<div class="mut">${l.liq} de ${l.n}</div></td></tr>`;
+  /* linha Total: soma das linhas (percentuais recalculados) */
+  const T={n:S.total,pct:100,receita:S.receita,pctRec:S.receita?100:0,ticket:nVal?S.receita/nVal:0,rec:soma('rec'),pend:soma('pend'),atr:soma('atr'),taxa:soma('taxa'),
+    av,pz:soma('pz'),inf:soma('inf'),out:soma('out'),parcN:soma('parcN'),mediaParc:soma('parcN')?soma('parcS')/soma('parcN'):0,alto:soma('alto'),prim:soma('prim'),
+    st:{g:L.reduce((t,l)=>t+l.st.g,0),n:L.reduce((t,l)=>t+l.st.n,0),s:L.reduce((t,l)=>t+l.st.s,0)},liq,
+    desc:soma('descN')?L.reduce((t,l)=>t+l.descS,0)/soma('descN')*100:null,hosp:''};
+  $('#pacTb').innerHTML=L.map(l=>linha(l)).join('')+(L.length>1?linha(T,true):'');
 }
 </script>
 
@@ -1540,6 +1700,7 @@ $('#dlgF').addEventListener('close',()=>{finModal=null});
 $('#dlgF').addEventListener('click',e=>{if(e.target.id==='dlgF')$('#dlgF').close()});
 $('#q').oninput=$('#fl').onchange=renderClients;
 $('#finAberto').onchange=renderFin;
+$('#pacPer').onchange=e=>{pacPer=e.target.value;try{localStorage.setItem('pacPer',pacPer)}catch(_){}renderPac()};
 $('#qA').oninput=renderAulas;
 $('#syncA').onclick=()=>syncAgenda(false);
 /* não vinculados: ao trocar a cliente, lista as aulas dela */
