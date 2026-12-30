@@ -322,6 +322,36 @@ button.b:disabled{opacity:.5;cursor:not-allowed}
 .ctst{margin:0}.ctst.erro,#frmCt .erro{color:var(--warn);font-weight:700}
 #frmCt button:disabled{opacity:.6;cursor:wait}
 dialog label.req select{border:2px solid var(--warn);background:var(--ybg)}
+/* aba Enxoval */
+#enx [hidden]{display:none}
+#enx .ftabs{margin-bottom:12px;overflow:visible}#enx>p.mut{margin:0 0 14px}
+#enx .sec{margin:0 0 8px}#enx .sec .mut{font:400 13px 'Nunito Sans',system-ui,sans-serif}
+.egr{margin-bottom:24px}.egr>p.mut{margin:0 0 8px}
+.elista{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.elista li{display:flex;align-items:center;gap:6px 16px;padding:9px 14px;border-top:1px solid var(--line)}
+.elista li:first-child{border-top:0}
+.etx{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.elks{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:flex-end}
+.elk{font-size:13px;color:var(--mut)}.elk b{color:var(--ink)}
+.ealerta{font-size:13px;font-weight:700;background:var(--ybg);border-radius:20px;padding:2px 10px}
+.eac{display:flex;gap:4px;flex:none}.eac .seta{min-width:32px;padding:5px 0}
+.ecats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:8px 24px;align-items:start}
+.ecab{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}#enx .ecab .sec{margin:0}
+.erem{margin:16px 0 8px;font-size:13px;color:var(--mut)}
+#enx .empty .b{margin-top:12px}
+dialog .enova{margin-top:10px}
+dialog .elinks{border:1px solid var(--line);border-radius:10px;padding:10px 12px 12px;margin:0;min-width:0}
+.elinks legend{font-weight:700;font-size:14px;padding:0 6px}
+.elink{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.elink .b{grid-column:1/-1;justify-self:end}
+dialog .elei{margin:0;background:var(--ybg);border-radius:10px;padding:10px 12px;font-size:14px}
+#frmEnx p{margin:0}#enxTit:focus{outline:0}#frmEnx .ctst:empty{display:none}#frmEnx [type=submit]:disabled{cursor:wait}
+@media(max-width:700px){
+  #enxBar select{flex:1 1 140px;min-width:0}
+  .elista li{flex-wrap:wrap}.etx,.elks{flex-basis:100%;justify-content:flex-start}
+  .eac{width:100%;gap:6px}.eac .b.s{flex:1;padding:11px 6px}.eac .seta{flex:0 0 44px}
+  .elinks .b.s{padding:10px 14px}
+}
 </style>
 
 </head>
@@ -362,6 +392,7 @@ dialog label.req select{border:2px solid var(--warn);background:var(--ybg)}
   <button data-tab="aul" role="tab">Aulas</button>
   <button data-tab="doc" role="tab">Documentos</button>
   <button data-tab="rpt" role="tab">Relatórios</button>
+  <button data-tab="enx" role="tab">Enxoval</button>
 </div>
 
 <section id="bb">
@@ -455,6 +486,31 @@ dialog label.req select{border:2px solid var(--warn);background:var(--ybg)}
   <p class="mut docintro">Escolha a cliente (ou digite o nome do bebê) e baixe a apresentação já com o nome na capa. O arquivo .html abre em qualquer navegador.</p>
   <div class="docl" id="docL"></div>
 </section>
+
+<section id="enx" hidden>
+  <div class="ftabs" role="tablist" aria-label="Cadastros do enxoval">
+    <button type="button" role="tab" data-v="prod" aria-selected="true">Produtos</button>
+    <button type="button" role="tab" data-v="cat" aria-selected="false">Categorias</button>
+  </div>
+  <p class="mut">O que você muda aqui aparece para as gestantes em até 5 minutos.</p>
+  <div class="sum" id="enxSum" hidden></div>
+  <div class="bar" id="enxBar" hidden>
+    <input type="search" id="enxQ" placeholder="Buscar produto…" aria-label="Buscar produto">
+    <select id="enxLista" aria-label="Lista">
+      <option value="enxoval">Enxoval do bebê</option>
+      <option value="bolsa">Bolsa maternidade</option>
+      <option value="">As duas listas</option>
+    </select>
+    <select id="enxCat" aria-label="Categoria"></select>
+    <select id="enxSit" aria-label="Situação">
+      <option value="">No checklist</option>
+      <option value="sem">Sem link</option>
+      <option value="rem">Removidos</option>
+    </select>
+    <button class="b" data-x="nvP">Novo produto</button>
+  </div>
+  <div id="enxBox"></div>
+</section>
 </div>
 
 <dialog id="dlgF"><div class="fh"><h3 id="fTit"></h3><button type="button" class="b o" id="fX">Fechar</button></div>
@@ -462,6 +518,7 @@ dialog label.req select{border:2px solid var(--warn);background:var(--ybg)}
   <div class="ft" id="fTot"></div></dialog>
 <dialog id="dlg"><form id="frm" method="dialog"></form></dialog>
 <dialog id="dlgCt"><form id="frmCt"></form></dialog>
+<dialog id="dlgEnx" aria-labelledby="enxTit"><form id="frmEnx"></form></dialog>
 <dialog id="dlgSenha"><form id="frmSenha">
   <h3>Trocar senha</h3>
   <label class="w">Senha atual<input name="atual" type="password" autocomplete="current-password" required></label>
@@ -617,7 +674,7 @@ async function entrar(ev){
 async function sairDoSistema(){
   const s=sessao();
   esquecerSessao();
-  db={clients:[]};render();pedirLogin();
+  db={clients:[]};enxEsquecer();render();pedirLogin();
   if(s)try{await run('sair',s.token)}catch(_){} /* sem rede: a sessão some só deste aparelho */
 }
 async function trocarSenhaForm(ev){
@@ -677,6 +734,7 @@ function applyData(d){
   CT_PLANOS=(d.contratos||{}).planos||{};
 }
 async function reload(){
+  if(!$('#enx').hidden)enxCarregar(); /* "Atualizar" ou novo login com a aba Enxoval aberta */
   try{applyData(await rpc('getData'));render()}
   catch(e){$('#grid').innerHTML='<div class="empty">Não foi possível ler a planilha: '+esc(errTxt(e))+'</div>'}
 }
@@ -1413,6 +1471,173 @@ async function ctModelos(){
 </script>
 
 <script>
+/* aba "Enxoval": categorias e produtos do checklist das gestantes (planilha do enxoval, ver server/services/EnxovalService.js).
+   Os dados só são lidos ao abrir a aba. Toda gravação devolve o catálogo inteiro, que substitui o da tela. */
+let ENX=null;      /* {categorias:[{id,lista,nome,ativo}], produtos:[{id,nome,enxoval,bolsa,necessario,qtd,obs,ativo,links}]} */
+let enxErro='';    /* por que o catálogo não abriu */
+let enxVista='prod'; /* prod | cat */
+const ENX_LISTAS={enxoval:'Enxoval do bebê',bolsa:'Bolsa maternidade'};
+const ENX_GEN=[['F','Feminino'],['M','Masculino'],['N','Neutro']];
+/* a mesma regra do servidor: link fora dela (digitado à mão na planilha) não aparece para a gestante */
+const enxUrlOk=u=>/^https:\/\/[^\s"'<>\\@/]+\.[^\s"'<>\\@/]+(\/[^\s"'<>\\]*)?$/i.test(u);
+
+/* ================= regras (sem a página) ================= */
+const enxCats=(d,lista)=>d.categorias.filter(c=>c.ativo&&c.lista===lista);
+/* categoria ativa do produto naquela lista (ou undefined) */
+const enxCat=(d,p,lista)=>enxCats(d,lista).find(c=>c.id===p[lista]);
+const enxNoAr=(d,p)=>p.ativo&&Object.keys(ENX_LISTAS).some(l=>enxCat(d,p,l));
+const enxSemLink=p=>!p.links.some(l=>enxUrlOk(l.url));
+const enxNorm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+/* f={q,lista:'enxoval'|'bolsa'|'',cat:'<id>'|'',sit:''|'sem'|'rem'} -> [{cat, itens}]; sem lista, um grupo só (cat null).
+   Produto em categoria removida vai para o grupo {cat:{id:0}}: ele não aparece para a gestante naquela lista */
+function enxGrupos(d,f){
+  const q=enxNorm(f.q);
+  const l=d.produtos.filter(p=>(f.sit==='rem'?!p.ativo:p.ativo)&&(f.sit!=='sem'||enxSemLink(p))&&(!q||enxNorm(p.nome).includes(q))
+    &&(!f.lista||p[f.lista])&&(!f.cat||String(p.enxoval)===f.cat||String(p.bolsa)===f.cat));
+  if(!f.lista)return l.length?[{cat:null,itens:l}]:[];
+  return [...enxCats(d,f.lista),{id:0,nome:'Categoria removida'}]
+    .map(c=>({cat:c,itens:l.filter(p=>((enxCat(d,p,f.lista)||{}).id||0)===c.id)})).filter(g=>g.itens.length);
+}
+/* mesma regra do servidor (EnxovalService.mover): põe x antes (-1) ou depois (1) do vizinho visível */
+function enxMover(todos,visiveis,x,dir){
+  const v=visiveis[visiveis.indexOf(x)+dir];if(!v)return todos;
+  const l=todos.filter(y=>y!==x);l.splice(l.indexOf(v)+(dir<0?0:1),0,x);return l;
+}
+
+/* ================= servidor ================= */
+/* uma chamada por vez, na ordem dos cliques; a resposta só vai para a tela quando não há outra gravação esperando
+   (senão a lista voltaria para trás no meio de vários cliques em "subir") */
+let enxFila=Promise.resolve(),enxPend=0;
+function enxRpc(fn,...a){
+  enxPend++;
+  const r=enxFila.then(()=>rpc(fn,...a)).finally(()=>{enxPend--});
+  enxFila=r.catch(()=>{});
+  return r.then(d=>{if(!enxPend){ENX=d;enxErro='';renderEnx()}});
+}
+async function enxCarregar(){
+  enxErro='';if(!ENX)renderEnx();
+  try{await enxRpc('enxoval')}
+  catch(e){if(ENX)toast('Não foi possível atualizar o enxoval: '+errTxt(e));else{enxErro=errTxt(e);renderEnx()}}
+}
+/* ação direta da lista (mover, remover, restaurar); se falhar, a tela volta ao que está na planilha */
+async function enxAcao(msg,fn,...a){
+  try{await enxRpc(fn,...a);if(msg)toast(msg)}
+  catch(e){toast(errTxt(e));enxCarregar()}
+}
+const enxEsquecer=()=>{ENX=null;enxErro=''};
+
+/* ================= desenho ================= */
+const enxFiltro=()=>({q:$('#enxQ').value,lista:$('#enxLista').value,cat:$('#enxCat').value,sit:$('#enxSit').value});
+const enxSetas=(x,id,nome,i,n)=>`<button class="b o s seta" data-x="${x}" data-dir="-1" data-id="${id}" aria-label="Subir ${esc(nome)}" title="Subir" ${i?'':'disabled'}>↑</button>`
+  +`<button class="b o s seta" data-x="${x}" data-dir="1" data-id="${id}" aria-label="Descer ${esc(nome)}" title="Descer" ${i<n-1?'':'disabled'}>↓</button>`;
+function enxLinha(p,lista,mover,i,n){
+  const onde=Object.keys(ENX_LISTAS).filter(l=>l!==lista&&p[l]).map(l=>{const c=enxCat(ENX,p,l);
+    return (lista?'também em ':'')+ENX_LISTAS[l]+(c?' › '+c.nome:' (categoria removida)')});
+  const det=[p.necessario?'':'Opcional',p.qtd,p.obs,...onde].filter(Boolean).map(esc).join(' · ');
+  const ruins=p.links.filter(l=>!enxUrlOk(l.url)).length;
+  const lk=enxSemLink(p)&&!ruins?'<span class="ealerta">Sem link</span>'
+    :ENX_GEN.map(([g,t])=>[t,p.links.filter(l=>l.g===g&&enxUrlOk(l.url)).length]).filter(x=>x[1]).map(([t,k])=>`<span class="elk">${t} <b>${k}</b></span>`).join('')
+     +(ruins?`<span class="ealerta">${ruins} link${ruins>1?'s':''} com endereço inválido</span>`:'');
+  return `<li><div class="etx"><b>${esc(p.nome)}</b>${det?`<span class="mut">${det}</span>`:''}</div><div class="elks">${lk}</div><div class="eac">`
+    +(mover?enxSetas('movP',p.id,p.nome,i,n):'')
+    +`<button class="b o s" data-x="edP" data-id="${p.id}" aria-label="Editar ${esc(p.nome)}">Editar</button>`
+    +(p.ativo?`<button class="b d s" data-x="rmP" data-id="${p.id}" aria-label="Remover ${esc(p.nome)}">Remover</button>`
+      :`<button class="b s" data-x="vtP" data-id="${p.id}" aria-label="Restaurar ${esc(p.nome)}">Restaurar</button>`)
+    +'</div></li>';
+}
+function enxDesenharProdutos(){
+  const f=enxFiltro(),g=enxGrupos(ENX,f),mover=!!f.lista&&!f.sit&&!f.q.trim();
+  if(!g.length){
+    const o=f.sit==='rem'?'Nenhum produto removido':f.sit==='sem'?'Nenhum produto sem link':'Nenhum produto encontrado';
+    return `<div class="empty">${o}${f.lista?' em '+ENX_LISTAS[f.lista]:''}.${f.lista?'<br><button class="b o s" data-x="duas">Procurar nas duas listas</button>':''}</div>`;
+  }
+  return g.map(({cat,itens})=>`<section class="egr">${cat?`<h3 class="sec">${esc(cat.nome)} <span class="mut">${itens.length}</span></h3>`:''}`
+    +(cat&&!cat.id?'<p class="mut">Estes produtos não aparecem nesta lista para as gestantes. Edite cada um e escolha outra categoria.</p>':'')
+    +`<ul class="elista">${itens.map((p,i)=>enxLinha(p,f.lista,mover&&!!cat.id,i,itens.length)).join('')}</ul></section>`).join('');
+}
+function enxDesenharCategorias(){
+  return '<div class="ecats">'+Object.entries(ENX_LISTAS).map(([lista,titulo])=>{
+    const l=enxCats(ENX,lista),rem=ENX.categorias.filter(c=>!c.ativo&&c.lista===lista);
+    const n=c=>ENX.produtos.filter(p=>p.ativo&&p[lista]===c.id).length;
+    return `<section class="egr"><div class="ecab"><h3 class="sec">${titulo}</h3><button class="b s" data-x="nvC" data-l="${lista}" aria-label="Nova categoria em ${titulo}">Nova categoria</button></div>`
+      +(l.length?`<ul class="elista">${l.map((c,i)=>{const k=n(c);
+        return `<li><div class="etx"><b>${esc(c.nome)}</b><span class="mut">${k?k+(k>1?' produtos':' produto'):'Sem produtos: não aparece para a gestante'}</span></div><div class="eac">`
+          +enxSetas('movC',c.id,c.nome,i,l.length)
+          +`<button class="b o s" data-x="edC" data-id="${c.id}" aria-label="Editar ${esc(c.nome)}">Editar</button>`
+          +`<button class="b d s" data-x="rmC" data-id="${c.id}" aria-label="Remover ${esc(c.nome)}">Remover</button></div></li>`}).join('')}</ul>`
+        :'<div class="empty">Nenhuma categoria nesta lista.</div>')
+      +(rem.length?`<h4 class="erem">Removidas</h4><ul class="elista">${rem.map(c=>`<li><div class="etx"><b>${esc(c.nome)}</b></div><div class="eac">`
+        +`<button class="b o s" data-x="vtC" data-id="${c.id}" aria-label="Restaurar ${esc(c.nome)}">Restaurar</button></div></li>`).join('')}</ul>`:'')
+      +'</section>'}).join('')+'</div>';
+}
+/* categorias do filtro: as da lista escolhida; mantém a escolha se ela ainda existir */
+function enxOpcoesCat(){
+  const s=$('#enxCat'),antes=s.value,lista=$('#enxLista').value;
+  const op=l=>enxCats(ENX,l).map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('');
+  s.innerHTML='<option value="">Todas as categorias</option>'+(lista?op(lista)
+    :Object.entries(ENX_LISTAS).map(([l,t])=>`<optgroup label="${t}">${op(l)}</optgroup>`).join(''));
+  s.value=[...s.options].some(o=>o.value===antes)?antes:'';
+}
+function renderEnx(){
+  const box=$('#enxBox');
+  document.querySelectorAll('#enx [data-v]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===enxVista)));
+  $('#enxBar').hidden=enxVista!=='prod'||!ENX;$('#enxSum').hidden=!ENX;
+  if(!ENX){
+    box.innerHTML=enxErro?`<div class="empty">Não foi possível abrir o enxoval: ${esc(enxErro)}<br><button class="b o s" data-x="denovo">Tentar de novo</button></div>`
+      :'<div class="empty">Carregando o enxoval…</div>';
+    return;
+  }
+  const ar=ENX.produtos.filter(p=>enxNoAr(ENX,p)),sem=ar.filter(enxSemLink).length;
+  $('#enxSum').innerHTML=`<button data-x="ar"><b>${ar.length}</b><span>produtos no checklist</span></button><button data-x="sem"><b>${sem}</b><span>sem link</span></button>`;
+  enxOpcoesCat();
+  /* o botão clicado é redesenhado: devolve o foco a ele (ou à outra seta, quando o item chega à ponta) */
+  const a=document.activeElement,k=a&&box.contains(a)?{...a.dataset}:null;
+  box.innerHTML=enxVista==='prod'?enxDesenharProdutos():enxDesenharCategorias();
+  if(k&&k.x){
+    const l=[...box.querySelectorAll('[data-x]')].filter(b=>b.dataset.x===k.x&&b.dataset.id===k.id&&b.dataset.l===k.l&&!b.disabled);
+    const b=l.find(b=>b.dataset.dir===k.dir)||l[0];if(b)b.focus();
+  }
+}
+function enxVer(v){enxVista=v;renderEnx()}
+/* filtros dos números do topo: valem para as duas listas */
+function enxFiltrar(sit){$('#enxQ').value='';$('#enxLista').value='';$('#enxSit').value=sit;$('#enxCat').value='';enxVer('prod')}
+
+/* ================= ações ================= */
+document.querySelectorAll('#enx [data-v]').forEach(b=>b.onclick=()=>enxVer(b.dataset.v));
+$('#enxQ').oninput=$('#enxLista').onchange=$('#enxCat').onchange=$('#enxSit').onchange=()=>{if(ENX)renderEnx()};
+$('#enx').addEventListener('click',e=>{
+  const b=e.target.closest('[data-x]');if(!b)return;
+  const x=b.dataset.x,id=+b.dataset.id,dir=+b.dataset.dir;
+  if(x==='denovo'){enxCarregar();return}
+  if(!ENX)return;
+  const p=ENX.produtos.find(y=>y.id===id),c=ENX.categorias.find(y=>y.id===id);
+  if(x==='ar')enxFiltrar('');
+  else if(x==='sem')enxFiltrar('sem');
+  else if(x==='duas'){$('#enxLista').value='';$('#enxCat').value='';renderEnx()}
+  else if(x==='nvP')enxProdutoForm();
+  else if(x==='edP')enxProdutoForm(p);
+  else if(x==='rmP'){if(confirm(`Remover ${p.nome}? O produto some do checklist das gestantes. Você pode restaurar depois, no filtro "Removidos".`))enxAcao('Produto removido.','enxovalRemoverProduto',id)}
+  else if(x==='vtP'){
+    if(!enxCat(ENX,p,'enxoval')&&!enxCat(ENX,p,'bolsa'))enxProdutoForm(p); /* a categoria não existe mais: escolhe outra */
+    else enxAcao('Produto restaurado.','enxovalRestaurarProduto',id);
+  }
+  else if(x==='movP'){
+    const l=$('#enxLista').value;
+    ENX.produtos=enxMover(ENX.produtos,ENX.produtos.filter(y=>y.ativo&&y[l]===p[l]),p,dir);renderEnx();
+    enxAcao('','enxovalMoverProduto',id,l,dir);
+  }
+  else if(x==='nvC')enxCategoriaForm(null,b.dataset.l);
+  else if(x==='edC')enxCategoriaForm(c);
+  else if(x==='rmC')enxRemoverCategoria(c);
+  else if(x==='vtC')enxAcao('Categoria restaurada.','enxovalRestaurarCategoria',id);
+  else if(x==='movC'){
+    ENX.categorias=enxMover(ENX.categorias,enxCats(ENX,c.lista),c,dir);renderEnx();
+    enxAcao('','enxovalMoverCategoria',id,dir);
+  }
+});
+</script>
+
+<script>
 /* modal genérica de formulário */
 /* formulários */
 const fld=(k,l,t='text',v='',o)=>o?`<label>${l}<select name="${k}">${o.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select></label>`
@@ -1691,6 +1916,100 @@ function agendaForm(id,cod,p){
 </script>
 
 <script>
+/* formulários da aba Enxoval: produto (com os links), categoria e remoção de categoria com produtos */
+let enxEnviar=null; /* () -> [mensagem, função do servidor, ...args] do formulário aberto */
+function enxAbrir(titulo,corpo,ok,enviar){
+  $('#frmEnx').innerHTML=`<button type="button" class="xbtn" data-xf="fechar" aria-label="Fechar" title="Fechar">&times;</button>
+    <h3 id="enxTit" tabindex="-1">${esc(titulo)}</h3>${corpo}
+    <p class="w ctst erro" data-xf="erro" role="alert"></p>
+    <div class="act"><button type="button" class="b o" data-xf="fechar">Fechar</button><button class="b" type="submit">${esc(ok)}</button></div>`;
+  enxEnviar=enviar;$('#dlgEnx').showModal();
+  /* foco no campo a preencher; editando, no título (no "×", o Enter fecharia a janela) */
+  ($('#frmEnx [data-foco]')||$('#enxTit')).focus();
+}
+
+/* ================= produto ================= */
+const enxLinkLinha=l=>`<div class="elink">
+    <label class="w">Endereço<input data-k="url" type="url" inputmode="url" maxlength="2000" placeholder="https://" pattern="[hH][tT][tT][pP][sS]://.+" title="Endereço completo, começando com https://" value="${esc(l.url)}"></label>
+    <label>Título<input data-k="titulo" maxlength="100" placeholder="Ex.: Kit com 3 mantas" value="${esc(l.titulo)}"></label>
+    <label>Loja<input data-k="loja" maxlength="60" value="${esc(l.loja)}"></label>
+    <button type="button" class="b d s" data-xf="tirar">Tirar link</button></div>`;
+function enxSelCategoria(p,lista){
+  const c=p?enxCat(ENX,p,lista):null;
+  return `<div><label>Categoria ${lista==='bolsa'?'na bolsa':'no enxoval'}<select name="${lista}"><option value="0">Não aparece nesta lista</option>`
+    +enxCats(ENX,lista).map(x=>`<option value="${x.id}" ${c&&c.id===x.id?'selected':''}>${esc(x.nome)}</option>`).join('')
+    +`<option value="nova">+ Criar categoria…</option></select></label>
+    <label class="enova" hidden>Nome da nova categoria<input name="nova_${lista}" maxlength="60"></label></div>`;
+}
+function enxProdutoForm(p){
+  const v=p||{nome:'',necessario:true,qtd:'',obs:'',links:[]},volta=!!p&&!p.ativo;
+  enxAbrir(p?p.nome:'Novo produto',
+    (volta?'<p class="mut w">Este produto está removido. Ao salvar, ele volta para o checklist.</p>':'')
+    +`<label class="w">Nome<input name="nome" required maxlength="100" value="${esc(v.nome)}" ${p?'':'data-foco'}></label>`
+    +enxSelCategoria(p,'enxoval')+enxSelCategoria(p,'bolsa')
+    +`<label>Tipo<select name="necessario"><option value="1">Necessário</option><option value="" ${v.necessario?'':'selected'}>Opcional</option></select></label>
+    <label>Quantidade<input name="qtd" maxlength="40" placeholder="Ex.: 6 unidades" value="${esc(v.qtd)}"></label>
+    <label class="w">Observação para a gestante<input name="obs" maxlength="200" value="${esc(v.obs)}"></label>
+    <h4>Links de sugestão</h4>
+    <p class="mut w">A gestante vê primeiro os links do sexo do bebê e depois os neutros. Se ela ainda não sabe o sexo, vê só os neutros.</p>
+    <p class="w elei" hidden>A Lei 11.265/2006 restringe a promoção comercial de mamadeiras, bicos e chupetas. Confirme com um advogado antes de colocar links neste produto.</p>`
+    +ENX_GEN.map(([g,t])=>`<fieldset class="w elinks" data-g="${g}"><legend>${t}</legend>${v.links.filter(l=>l.g===g).map(enxLinkLinha).join('')}
+      <button type="button" class="b o s" data-xf="mais" aria-label="Adicionar link ${t.toLowerCase()}">Adicionar link</button></fieldset>`).join(''),
+    volta?'Salvar e restaurar':'Salvar',
+    ()=>{
+      const f=$('#frmEnx').elements,num=l=>+f[l].value||0,nova=l=>f[l].value==='nova'?f['nova_'+l].value.trim():'';
+      const d={id:p?p.id:'',nome:f.nome.value,enxoval:num('enxoval'),bolsa:num('bolsa'),novas:{enxoval:nova('enxoval'),bolsa:nova('bolsa')},
+        necessario:!!f.necessario.value,qtd:f.qtd.value,obs:f.obs.value,restaurar:volta,
+        links:[...$('#frmEnx').querySelectorAll('.elink')].map(el=>{const k=n=>el.querySelector(`[data-k=${n}]`).value;
+          return{g:el.closest('fieldset').dataset.g,url:k('url'),titulo:k('titulo'),loja:k('loja')}})};
+      return [(volta?'Produto restaurado.':'Produto salvo.')+' As gestantes veem em até 5 minutos.','enxovalSalvarProduto',d];
+    });
+  enxAvisoLei();
+}
+const enxAvisoLei=()=>{const a=$('#frmEnx .elei');if(a)a.hidden=!/mamadeira|chupeta|\bbicos?\b/i.test($('#frmEnx').elements.nome.value)};
+
+/* ================= categoria ================= */
+function enxCategoriaForm(c,lista){
+  enxAbrir(c?'Editar categoria':'Nova categoria em '+ENX_LISTAS[lista],
+    `<label class="w">Nome<input name="nome" required maxlength="60" value="${esc(c?c.nome:'')}" data-foco></label>`
+    +(c?'<p class="mut w">O nome novo vale para todos os produtos desta categoria.</p>':''),'Salvar',
+    ()=>{const nome=$('#frmEnx').elements.nome.value;return ['Categoria salva. As gestantes veem em até 5 minutos.','enxovalSalvarCategoria',{id:c?c.id:'',lista:c?c.lista:lista,nome}]});
+}
+function enxRemoverCategoria(c){
+  const n=ENX.produtos.filter(p=>p.ativo&&p[c.lista]===c.id).length,outras=enxCats(ENX,c.lista).filter(x=>x!==c);
+  if(!n){if(confirm(`Remover a categoria ${c.nome}? Você pode restaurar depois.`))enxAcao('Categoria removida.','enxovalRemoverCategoria',c.id);return}
+  if(!outras.length){toast('Crie outra categoria nesta lista antes: os produtos de '+c.nome+' precisam ir para ela.');return}
+  enxAbrir('Remover '+c.nome,
+    `<p class="w">${n>1?`Os ${n} produtos desta categoria continuam no checklist.`:'O produto desta categoria continua no checklist.'} Escolha para onde ${n>1?'eles vão':'ele vai'}.</p>
+    <label class="w">Nova categoria<select name="destino" required data-foco><option value="">Selecione</option>${outras.map(x=>`<option value="${x.id}">${esc(x.nome)}</option>`).join('')}</select></label>`,
+    'Mover e remover',()=>['Categoria removida.','enxovalRemoverCategoria',c.id,+$('#frmEnx').elements.destino.value]);
+}
+
+/* ================= eventos ================= */
+$('#dlgEnx').addEventListener('cancel',e=>e.preventDefault()); /* como nas outras janelas: só fecha pelos botões */
+$('#frmEnx').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-xf]');if(!b)return;
+  if(b.dataset.xf==='fechar')$('#dlgEnx').close();
+  else if(b.dataset.xf==='mais'){b.insertAdjacentHTML('beforebegin',enxLinkLinha({url:'',titulo:'',loja:''}));b.previousElementSibling.querySelector('input').focus()}
+  else if(b.dataset.xf==='tirar'){const g=b.closest('fieldset');b.closest('.elink').remove();g.querySelector('[data-xf=mais]').focus()}
+});
+$('#frmEnx').addEventListener('change',e=>{
+  const n=$('#frmEnx').elements['nova_'+e.target.name];if(!n)return;
+  const criar=e.target.value==='nova';n.closest('label').hidden=!criar;n.required=criar;if(criar)n.focus();
+});
+$('#frmEnx').addEventListener('input',e=>{if(e.target.name==='nome')enxAvisoLei()});
+$('#frmEnx').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const frm=$('#frmEnx'),bt=frm.querySelector('[type=submit]'),er=frm.querySelector('[data-xf=erro]'),txt=bt.textContent;
+  const [msg,...pedido]=enxEnviar();
+  er.textContent='';bt.disabled=true;bt.textContent='Salvando…';
+  try{await enxRpc(...pedido);if(bt.isConnected)$('#dlgEnx').close();toast(msg)}
+  catch(err){er.textContent=errTxt(err)}
+  finally{bt.disabled=false;bt.textContent=txt}
+});
+</script>
+
+<script>
 /* inicialização: render geral, ações dos botões, abas e backup */
 const render=()=>{renderBB();renderClients();renderFin();renderAulas();renderDocs();renderContrato()};
 
@@ -1715,8 +2034,9 @@ document.addEventListener('click',e=>{
 });
 function tab(t){
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
-  ['bb','cli','fin','aul','doc','rpt'].forEach(s=>$('#'+s).hidden=s!==t);
+  ['bb','cli','fin','aul','doc','rpt','enx'].forEach(s=>$('#'+s).hidden=s!==t);
   if(t==='aul')syncAgenda(true); /* ao abrir a aba, traz as mudanças feitas no Google Agenda */
+  if(t==='enx')enxCarregar(); /* outra planilha: só é lida ao abrir a aba */
 }
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 $('#fX').onclick=()=>$('#dlgF').close();
